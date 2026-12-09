@@ -15,7 +15,7 @@
 
 <p>
   <strong>Curso:</strong> Inteligencia Artificial &amp; Mini Robots — Universidad Nacional de Colombia<br/>
-  <strong>Autor:</strong> Brayan Alejandro Muñoz Pérez (<a href="https://github.com/Bamp100310">@Bamp100310</a>)
+  <strong>Autores:</strong> Brayan Alejandro Muñoz Pérez (<a href="https://github.com/Bamp100310">@Bamp100310</a>) y Joan Sebastian Roberto Puerto (<a href="https://github.com/JoanSebastianR">@JoanSebastianR</a>)
 </p>
 
 [Resumen](#-resumen-del-sistema) ·
@@ -458,6 +458,6 @@ python scripts/vista_previa_hud.py capturas/hud_prueba.png
 
 ## Autoría y licencia
 
-Desarrollado por **Brayan Alejandro Muñoz Pérez** ([@Bamp100310](https://github.com/Bamp100310)) como proyecto final del curso **Inteligencia Artificial & Mini Robots** — Universidad Nacional de Colombia.
+Desarrollado por **Brayan Alejandro Muñoz Pérez** ([@Bamp100310](https://github.com/Bamp100310)) y **Joan Sebastian Roberto Puerto** ([@JoanSebastianR](https://github.com/JoanSebastianR)) como proyecto final del curso **Inteligencia Artificial & Mini Robots** — Universidad Nacional de Colombia.
 
 Distribuido bajo licencia **MIT**. Consulte [LICENSE](LICENSE) para más detalles.
