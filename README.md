@@ -10,7 +10,7 @@
 [![Ultralytics](https://img.shields.io/badge/YOLO11%20%7C%20YOLOv8-Segmentaci%C3%B3n%20%2B%20ByteTrack-00FFFF?style=for-the-badge)](https://docs.ultralytics.com/)
 [![MediaPipe](https://img.shields.io/badge/MediaPipe-Hand%20Landmarker%203D-0097A7?style=for-the-badge)](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker)
 [![CLIP](https://img.shields.io/badge/CLIP-ViT--B%2F32%20Open%20Vocab-412991?style=for-the-badge)](https://github.com/openai/CLIP)
-[![Tests](https://img.shields.io/badge/Pytest-74%2F74%20Passing-2ECC71?style=for-the-badge&logo=pytest&logoColor=white)](#pruebas-y-evaluación-experimental)
+[![Tests](https://img.shields.io/badge/Pytest-83%2F83%20Passing-2ECC71?style=for-the-badge&logo=pytest&logoColor=white)](#pruebas-y-evaluación-experimental)
 [![License: MIT](https://img.shields.io/badge/Licencia-MIT-F1C40F?style=for-the-badge)](LICENSE)
 
 <p>
@@ -72,7 +72,7 @@
 - **Estabilidad temporal sin parpadeo:** arranque en caliente de *k-means* en CIELAB para la paleta adaptativa (`ADAPTATIVA_32`), promedio exponencial (EMA) de color y probabilidades de CLIP, y recuperación de identidad por IoU con sistema de alias ante oclusiones.
 - **Funcionamiento 100 % offline tras el primer arranque:** pesos de modelos y banco de 1,395 sprites se preparan automáticamente la primera vez y luego no requieren conexión a internet.
 - **Interfaz 100 % pixel art hecha a mano en OpenCV:** sin dependencias de GUI pesadas, con fuente bitmap propia de 5×7, telemetría servovisual en tiempo real y 3 filtros estéticos de cámara.
-- **Suite de evaluación y verificación:** **74 pruebas unitarias** sin hardware y protocolo automatizado de evaluación con **ablación** (`completo`, `sin_coherencia`, `sin_histeresis`) y simulación de convergencia servovisual.
+- **Suite de evaluación y verificación:** **83 pruebas unitarias** sin hardware y protocolo automatizado de evaluación con **ablación** (`completo`, `sin_coherencia`, `sin_histeresis`) y simulación de convergencia servovisual.
 
 ---
 
@@ -177,7 +177,8 @@ pixelhand/
 │   ├── estilo_pixel.py         # Fuente bitmap 5×7 propia y primitivas gráficas sin antialiasing
 │   └── visualizador.py         # Compositor del HUD "Neon Cripta" (1280×720)
 └── tests/
-    └── test_nucleo.py          # 74 pruebas unitarias sin dependencia de cámara ni pesos de red
+    ├── test_nucleo.py          # 74 pruebas unitarias sin dependencia de cámara ni pesos de red
+    └── test_actuador_serial.py # 9 pruebas del actuador serial con un puerto simulado
 ```
 
 ---
@@ -378,7 +379,7 @@ PAN:+0.42,TILT:-0.15,ESTADO:SIGUIENDO\n
 
 ## Pruebas y evaluación experimental
 
-### 1. Suite de pruebas unitarias (74 pruebas)
+### 1. Suite de pruebas unitarias (83 pruebas)
 
 Ejecute toda la suite sin necesidad de webcam ni pesos descargados:
 
@@ -386,11 +387,12 @@ Ejecute toda la suite sin necesidad de webcam ni pesos descargados:
 python -m pytest -v
 ```
 
-**Resultado verificado:** `74 passed in ~1.3s`. Cobertura principal:
+**Resultado verificado:** `83 passed in ~1.5s`. Cobertura principal:
 - **Pose 3D y cinemática:** ortonormalidad de $\mathbf{R}$, $\det(\mathbf{R})=1$, Euler Z-Y-X y bloqueo de cardán, lateralidad con/sin espejado, signo de $v_z$, reinicio del filtro EMA.
 - **Validador y FSM:** histéresis temporal a 15 FPS, 30 FPS y $\Delta t$ variable; alternancia de IDs, IDs nulos, recuperación por IoU con alias; coherencia de movimiento; conteo de contacto con dilatación; soporte multi-mano y memoria con mano oculta.
 - **Motor de pixel art y banco:** ausencia estricta de contaminación del fondo, alfa binaria, contorno exterior y selectivo, paleta adaptativa estable entre frames, limpieza de píxeles huérfanos, mapa COCO, sinónimos, alternativas con `N`, filtro de objetos del banco y fusión multiplicativa CLIP + YOLO.
 - **Control servovisual y percepción:** zona muerta, saturación, signos, comando nulo fuera de `ACTIVO`, trama serial ASCII, convergencia en lazo cerrado, momentos de orientación 2D y reescalado exacto de máscaras letterbox.
+- **Actuador serial (sin hardware):** apertura del puerto, error claro sin `pyserial` o con puerto inexistente, límite de 30 Hz, envío inmediato al cambiar de estado, fallo de escritura, trama de parada al cerrar y liberación del puerto aunque el cable se haya desconectado.
 
 ### 2. Convergencia servovisual verificada (lazo cerrado simulado)
 

@@ -151,11 +151,17 @@ class ActuadorSerial(ControladorActuador):
         self._ultimo_activo = comando.activo
 
     def cerrar(self) -> None:
+        # Si el cable se desconectó la escritura falla, pero el puerto se cierra igual
+        # para que no quede ocupado (en Windows el COM no se puede volver a abrir).
         try:
             self._puerto.write(b"PAN:+0.00,TILT:+0.00,ESTADO:ESPERANDO\n")
-            self._puerto.close()
         except Exception:
             pass
+        finally:
+            try:
+                self._puerto.close()
+            except Exception:
+                pass
 
 
 def simular_convergencia(objetivo: tuple[int, int], ancho: int = cfg.CAPTURA_ANCHO,
