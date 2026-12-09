@@ -1,0 +1,31 @@
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Pesos de modelos (se descargan automáticamente en el primer arranque)
+modelos/
+
+# Banco masivo generado localmente desde la fuente del sistema
+banco_sprites/emoji/
+
+# Salidas locales de evaluación, grabaciones y capturas
+evaluacion/
+capturas/
+*.tmp
+
+# Entorno, IDE y sistema operativo
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

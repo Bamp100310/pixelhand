@@ -1,0 +1,23 @@
+# PixelHand Servovisual — dependencias fijadas con rangos compatibles (RNF-02)
+# Python 3.10+
+numpy>=1.26,<3
+opencv-python>=4.8
+# mediapipe>=0.10.30 trae opencv-contrib-python (provee el mismo módulo cv2)
+mediapipe>=0.10.14,<2
+# PyTorch: instale primero la variante adecuada a su hardware (CPU, CUDA o ROCm)
+# desde https://pytorch.org antes de ejecutar `pip install -r requirements.txt`.
+torch>=2.1
+torchvision>=0.16
+ultralytics>=8.1,<9
+# Asignación lineal requerida por el tracker ByteTrack de Ultralytics
+lap>=0.5.12
+# Generación del banco masivo de sprites (nombres de emoji y rasterizado de la fuente a color)
+emoji>=2.10
+Pillow>=10
+# Reconocimiento visual del objeto contra el banco (CLIP ViT-B/32; opcional pero recomendado)
+openai-clip>=1.0
+# Opcional: sólo para ActuadorSerial (hardware físico)
+pyserial>=3.5
+# Opcional: para elevar prioridad del proceso (--prioridad-alta)
+psutil>=5.9
+pytest>=7.4
